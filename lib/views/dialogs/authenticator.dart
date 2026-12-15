@@ -348,7 +348,6 @@ class _AuthenticatorDialogState extends BaseDialogState<AuthenticatorDialog> {
           const Text('Enter the code sent to your phone:',
             style: TextStyle(
               decoration: TextDecoration.none,
-              color: Colors.black,
               fontSize: 16.0,
               fontWeight: FontWeight.normal
             ),
