@@ -46,8 +46,13 @@ class _AuthenticatorDialogState extends BaseDialogState<AuthenticatorDialog> {
     authMethods = widget.authMethods;
 
     setState(() {
-      methodBeingEnrolled = 'Authenticator Application';
+      methodBeingEnrolled = 'authenticator application';
     });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 
   @override
@@ -92,6 +97,7 @@ class _AuthenticatorDialogState extends BaseDialogState<AuthenticatorDialog> {
     }
 
     final Map<String, String> body = {
+      'userId': userProvider.user!.userId,
       'email': userProvider.user!.email,
       'password': passwordField.text,
       'mfaFactor': 'otp',
@@ -146,6 +152,7 @@ class _AuthenticatorDialogState extends BaseDialogState<AuthenticatorDialog> {
     }
 
     final Map<String, String> body = {
+      'userId': userProvider.user!.userId,
       'mfaToken': mfaToken,
       'userOtpCode': authenticatorCode
     };
@@ -171,6 +178,7 @@ class _AuthenticatorDialogState extends BaseDialogState<AuthenticatorDialog> {
 
   void getMfaToken() async {
     final Map<String, String> body = {
+      'userId': userProvider.user!.userId,
       'mfaToken': mfaToken,
       'oobCode': oobCode,
       'bindingCode': mfaCode
@@ -231,35 +239,35 @@ class _AuthenticatorDialogState extends BaseDialogState<AuthenticatorDialog> {
   );
 
   Widget get confirmationScreen => modalBody(
-Align(
-      child:  Column(
+    Align(
+      child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Text('Enter the code displayed from your application:',
-              textAlign: TextAlign.center,
-              softWrap: true
+            textAlign: TextAlign.center,
+            softWrap: true
           ),
           SizedBox(
-              width: 250,
-              child: TextFormField(
-                key: const Key('totpCode'),
-                autofocus: true,
-                autovalidateMode: AutovalidateMode.onUserInteraction,
-                onFieldSubmitted: (final value) {
-                  confirmAuthenticator();
-                },
-                validator: (final value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return 'Code is required';
-                  }
-                  return null;
-                },
-                onChanged: (final val) {
-                  setState(() {
-                    authenticatorCode = val;
-                  });
-                },
-              )
+            width: 250,
+            child: TextFormField(
+              key: const Key('totpCode'),
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              keyboardType: TextInputType.number,
+              onFieldSubmitted: (final value) {
+                confirmAuthenticator();
+              },
+              validator: (final value) {
+                if (value == null || value.trim().isEmpty) {
+                  return 'Code is required';
+                }
+                return null;
+              },
+              onChanged: (final val) {
+                setState(() {
+                  authenticatorCode = val;
+                });
+              },
+            )
           ),
           const SizedBox(height: 15),
           if (errorMessage.isNotEmpty)
@@ -267,7 +275,7 @@ Align(
         ],
       )
     )
-  );
+    );
 
   Widget get authenticatorList => modalBody(
     Align(
@@ -287,7 +295,7 @@ Align(
             height: authMethods.length * 60,
             child: ListView.builder(
               itemCount: authMethods.length,
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(10),
               itemBuilder: (final BuildContext context, final int index) {
 
                 late final String friendlyMfaMethodName;
@@ -306,6 +314,7 @@ Align(
                 return TextButton(
                   onPressed: () async {
                     final Map<String, String> body = {
+                      'userId': userProvider.user!.userId,
                       'mfaToken': mfaToken,
                       'authenticatorId': 'oob'
                     };
@@ -348,8 +357,8 @@ Align(
             width: 250,
             child: TextFormField(
               key: const Key('additionalMfaCode'),
-              autofocus: true,
               autovalidateMode: AutovalidateMode.onUserInteraction,
+              keyboardType: TextInputType.number,
               onFieldSubmitted: (final value) => getMfaToken,
               validator: (final value) {
                 if (value == null || value.trim().isEmpty) {
@@ -370,7 +379,7 @@ Align(
         ],
       )
     )
-  );
+    );
 
   List<Widget> get screens => [
     passwordPromptWidget,

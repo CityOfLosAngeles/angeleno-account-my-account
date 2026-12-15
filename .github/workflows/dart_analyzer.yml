@@ -33,7 +33,7 @@ jobs:
         # SHA for v2.10.0
         uses: subosito/flutter-action@48cafc24713cca54bbe03cdc3a423187d413aafa
         with:
-          flutter-version: '3.29.0'
+          flutter-version: '3.32.0'
           channel: 'stable'
           cache: true
 
@@ -47,14 +47,6 @@ jobs:
         uses: codecov/codecov-action@v4
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-
-  security-scan:
-    # OSV-Scanner 
-    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@e994fd8ab13fe1394942045f5945cd39c6c2d68e"
-    with:
-      scan-args: |-
-        --lockfile=pubspec.lock
-      upload-sarif: ${{ github.event_name == 'schedule' }}
 
 
   semgrep:

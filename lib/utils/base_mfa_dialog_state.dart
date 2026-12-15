@@ -53,7 +53,7 @@ abstract class BaseDialogState<T extends StatefulWidget> extends State<T> {
   );
 
   void navigateToNextPage() {
-    if (pageIndex <= 4) {
+    if (pageIndex <= dialogNext.length - 1) {
       setState(() {
         pageIndex += 1;
       });
@@ -77,7 +77,6 @@ abstract class BaseDialogState<T extends StatefulWidget> extends State<T> {
             key: const Key('passwordField'),
             width: 250,
             child: TextFormField(
-              autofocus: true,
               controller: passwordField,
               onFieldSubmitted: (final value) {
                 onSubmit();
@@ -113,7 +112,7 @@ abstract class BaseDialogState<T extends StatefulWidget> extends State<T> {
         ],
       ),
     )
-  );
+    );
 
   List<Widget> get dialogActions {
 
@@ -140,14 +139,32 @@ abstract class BaseDialogState<T extends StatefulWidget> extends State<T> {
 
   Widget modalBody(final Widget body) => Column(
     mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       if (_isSmallScreen) ...[
-        Expanded(child: body),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: dialogActions
+        Flexible(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 20),
+              Text('Enroll $methodBeingEnrolled',
+                textAlign: TextAlign.left,
+                style: const TextStyle(
+                  fontSize: 22
+                ),
+              ),
+              Expanded(
+                child: body,
+              ),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: dialogActions
+              )
+            ],
+          )
         )
+
       ] else ...[body]
     ],
   );
@@ -155,20 +172,19 @@ abstract class BaseDialogState<T extends StatefulWidget> extends State<T> {
   @override
   Widget build(final BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
-    final bool isSmallScreen = screenWidth < smallScreen;
+    final bool isSmallScreen = screenWidth < smallScreenWidthBreakpoint;
 
     _isSmallScreen = isSmallScreen;
 
-    return isSmallScreen
-        ?
-        Dialog.fullscreen(child: Padding(padding: const EdgeInsets.all(20), child:dialogBody))
-        :
-        AlertDialog(
-          title: Text('Enroll $methodBeingEnrolled'),
-          content: dialogBody,
-          actionsAlignment: MainAxisAlignment.spaceBetween,
-          actions: dialogActions
+    return isSmallScreen ?
+      Dialog.fullscreen(child: Padding(padding: const EdgeInsets.all(20), child:dialogBody))
+      :
+      AlertDialog(
+        title: Text('Enroll $methodBeingEnrolled'),
+        content: dialogBody,
+        actionsAlignment: MainAxisAlignment.spaceBetween,
+        actions: dialogActions
 
-        );
+      );
   }
 }
