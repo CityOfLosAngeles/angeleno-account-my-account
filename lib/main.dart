@@ -111,9 +111,6 @@ class MyApp extends StatelessWidget {
         .theme(MaterialTheme.lightScheme()),
     darkTheme: MaterialTheme(Theme.of(context).textTheme)
         .theme(MaterialTheme.darkScheme()),
-    navigatorObservers: [
-      DatadogNavigationObserver(datadogSdk: DatadogSdk.instance),
-    ],
     routerConfig: router
   );
 }
