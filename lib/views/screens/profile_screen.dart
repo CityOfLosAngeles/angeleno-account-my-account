@@ -169,6 +169,7 @@ class _ProfileScreenState extends State<ProfileScreen> with RouteAware, DatadogR
         labelText: label,
         border: const OutlineInputBorder(),
         // labelStyle: TextStyle(color: editMode ? null : Theme.of(context).colorScheme.onSurfaceVariant),
+    );
 
   TextStyle textStyle(final bool editMode) =>
       TextStyle(color: editMode ? null : Theme.of(context).colorScheme.onSurfaceVariant);
